@@ -578,6 +578,8 @@ static int charge_animation_show(struct udevice *dev)
 	int first_poll_fg = 1;
 	bool lp_shutdown = false;
 
+    soc = 0;
+
 /*
  * Check sequence:
  *
@@ -780,10 +782,10 @@ show_images:
 			debug_start = get_timer(0);
 		if (get_timer(debug_start) > 30000) {
 			debug_start = get_timer(0);
-			printf("[%8ld]: soc=%d%%, vol=%dmv, c=%dma, "
-			       "online=%d, screen_on=%d\n",
-			       get_timer(0) / 1000, soc, voltage,
-			       current, charging, screen_on);
+			/* printf("[%8ld]: soc=%d%%, vol=%dmv, c=%dma, " */
+			/*        "online=%d, screen_on=%d\n", */
+			/*        get_timer(0) / 1000, soc, voltage, */
+			/*        current, charging, screen_on); */
 		}
 
 		/* Update leds */
